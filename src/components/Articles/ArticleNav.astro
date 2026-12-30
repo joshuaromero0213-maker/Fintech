@@ -1,0 +1,51 @@
+---
+interface Props {
+  current: "/article1" | "/article2" | "/article3";
+}
+
+const articles = [
+  { href: "/article1", label: "White Label Fintech Solutions" },
+  { href: "/article2", label: "Banking as a Service (BaaS)" },
+  { href: "/article3", label: "Launching a Card Programme in the UK" },
+];
+
+const { current } = Astro.props;
+const index = articles.findIndex((item) => item.href === current);
+const prev = index > 0 ? articles[index - 1] : null;
+const next = index >= 0 && index < articles.length - 1 ? articles[index + 1] : null;
+---
+
+<nav class="article-nav" aria-label="Article navigation">
+  {prev ? (
+    <a class="article-nav__link mainp" href={prev.href}>&laquo; Previous</a>
+  ) : (
+    <span class="article-nav__spacer" aria-hidden="true"></span>
+  )}
+
+  {next ? (
+    <a class="article-nav__link mainp" href={next.href}>Next &raquo;</a>
+  ) : (
+    <span class="article-nav__spacer" aria-hidden="true"></span>
+  )}
+</nav>
+
+<style>
+
+.article-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 0 1.5rem;
+  margin-top: 2rem;
+  border-top: 1px solid #d4d4d4;
+  box-sizing: border-box;
+}
+
+.article-nav__link {
+  color: #2f413c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin: 0;
+}
+</style>

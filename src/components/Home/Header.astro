@@ -1,0 +1,301 @@
+---
+import { Image } from 'astro:assets';
+import Logo from '../../assets/Logo.webp';
+
+const pathname = Astro.url.pathname;
+
+const normalizePath = (path: string) =>
+  path !== '/' && path.endsWith('/') ? path.slice(0, -1) : path;
+
+const currentPath = normalizePath(pathname);
+
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Our Services' },
+  { href: '/articles', label: 'Articles' },
+  { href: '/consult', label: 'Book a Call' },
+];
+
+const isLinkActive = (href: string) => {
+  const target = normalizePath(href);
+  if (target === '/') return currentPath === '/';
+  return currentPath === target || currentPath.startsWith(`${target}/`);
+};
+---
+
+<header>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <div class="header">
+    <a class="header__logo-link" href="/" aria-label="Not Your Usual Fintech Consultancy — inicio">
+      <Image
+        src={Logo}
+        alt="Not Your Usual Fintech Consultancy"
+        class="header__logo"
+      />
+    </a>
+
+    <button
+      class="header__toggle"
+      type="button"
+      aria-label="Abrir menú de navegación"
+      aria-expanded="false"
+      aria-controls="header-menu"
+    >
+      <span class="header__toggle-line" aria-hidden="true"></span>
+      <span class="header__toggle-line" aria-hidden="true"></span>
+      <span class="header__toggle-line" aria-hidden="true"></span>
+    </button>
+
+    <nav id="header-menu" class="header__btn" aria-label="Navegación principal">
+      {navItems.map((item) => {
+        const active = isLinkActive(item.href);
+        return (
+          <a
+            href={item.href}
+            class:list={['headerbtn', 'btn', { 'is-active': active }]}
+            aria-current={active ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 50;
+    padding: 0.65rem 1rem;
+    background: #1f2b29;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 0 0 6px 0;
+    font-family: sans-serif;
+    font-size: 0.95rem;
+  }
+
+  .skip-link:focus {
+    left: 0;
+  }
+
+  .header {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.25rem;
+    margin: 20px auto;
+    font-family: sans-serif;
+  }
+
+  .header__logo-link {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 6px;
+  }
+
+  .header__logo-link:focus-visible {
+    outline: 3px solid #1f2b29;
+    outline-offset: 3px;
+  }
+
+  /* celular */
+  .header__logo {
+    width: 64px;
+    height: auto;
+    display: block;
+  }
+
+  /* pc */
+  @media (min-width: 769px) {
+    .header__logo {
+      width: 110px;
+    }
+  }
+
+  .header__toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .header__toggle:focus-visible {
+    outline: 3px solid #1f2b29;
+    outline-offset: 2px;
+  }
+
+  .header__toggle-line {
+    width: 100%;
+    height: 3px;
+    background-color: #5b6360;
+    border-radius: 2px;
+  }
+
+  .header__btn {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn {
+    text-decoration: none;
+    text-align: center;
+    color: inherit;
+  }
+
+  .headerbtn {
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    font-size: 1.05rem;
+    padding: 0.55rem 1rem;
+    border-radius: 5px;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .headerbtn:hover,
+  .headerbtn:focus-visible {
+    background-color: #e6e9e8;
+    outline: 3px solid #1f2b29;
+    outline-offset: 2px;
+  }
+
+  .headerbtn.is-active {
+    background-color: #4c5a58;
+    color: #fff;
+  }
+
+  .headerbtn.is-active:hover,
+  .headerbtn.is-active:focus-visible {
+    background-color: #3f4b49;
+    outline: 3px solid #1f2b29;
+    outline-offset: 2px;
+  }
+
+  /* Escritorio: sin hamburguesa, logo centrado arriba y links en fila */
+  @media (min-width: 769px) {
+    .header {
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.15rem;
+    }
+
+    .header__toggle {
+      display: none;
+    }
+
+    .header__btn {
+      position: static;
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+      background: none;
+      padding: 0;
+      min-height: 0;
+      flex-direction: row;
+      gap: 1.25rem;
+    }
+
+    .headerbtn {
+      width: auto;
+    }
+  }
+
+  /* Móvil: menú desplegable */
+  @media (max-width: 768px) {
+    .header__btn {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      min-height: 260px;
+      padding: 2.5rem 2.25rem 7rem;
+      background: linear-gradient(
+        to bottom,
+        #ffffff 0%,
+        #ffffff 68%,
+        rgba(255, 255, 255, 0.94) 84%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .header__btn.header__btn--open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .headerbtn {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header__btn,
+    .headerbtn {
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  document.addEventListener("click", (e) => {
+    const header = e.target.closest(".header");
+    const toggle = e.target.closest(".header__toggle");
+    const menu = header?.querySelector(".header__btn");
+
+    if (toggle && menu) {
+      const isOpen = menu.classList.toggle("header__btn--open");
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      toggle.setAttribute(
+        "aria-label",
+        isOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"
+      );
+      return;
+    }
+
+    if (menu && e.target.closest(".header__btn a, .header__btn button")) {
+      menu.classList.remove("header__btn--open");
+      const headerToggle = menu.closest(".header")?.querySelector(".header__toggle");
+      headerToggle?.setAttribute("aria-expanded", "false");
+      headerToggle?.setAttribute("aria-label", "Abrir menú de navegación");
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const openMenu = document.querySelector(".header__btn.header__btn--open");
+    if (!openMenu) return;
+
+    openMenu.classList.remove("header__btn--open");
+    const header = openMenu.closest(".header");
+    const toggle = header?.querySelector(".header__toggle");
+    toggle?.setAttribute("aria-expanded", "false");
+    toggle?.setAttribute("aria-label", "Abrir menú de navegación");
+    toggle?.focus();
+  });
+</script>

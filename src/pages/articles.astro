@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Home/Header.astro";
+import Footer from "../components/Home/Footer.astro";
+import Article from "../components/Articles/Article.astro";
+import Articlecard1 from "../components/Articles/articlecard1.astro";
+import Articlecard2 from "../components/Articles/articlecard2.astro";
+import Articlecard3 from "../components/Articles/articlecard3.astro";
+---
+
+<Layout title="Articles">
+  <Header />
+  <main class="site-container page-stack">
+    <Article />
+    <section class="cards-grid" aria-label="Articles">
+      <Articlecard1 />
+      <Articlecard2 />
+      <Articlecard3 />
+    </section>
+  </main>
+  <Footer />
+</Layout>

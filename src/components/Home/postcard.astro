@@ -1,0 +1,80 @@
+---
+import { Image } from "astro:assets";
+import card1 from "../../assets/Postcard1.webp";
+---
+
+<section class="Pcard pdcardbdr" aria-label="Industry experience">
+  <div class="Pcard__media">
+    <Image class="postc" src={card1} alt="Card Programmes" />
+  </div>
+
+  <div class="Pcard__content">
+    <h2 class="mainh">Industry experience, focused on your requirements</h2>
+    <p class="mainp">
+      Not Your Usual Fintech is an independent consultancy helping businesses navigate
+      payments, banking infrastructure, embedded finance and digital assets.
+    </p>
+    <p class="mainp">
+      We combine practical industry experience with a strong network of regulated and
+      technology partners. Our support can continue beyond an introduction, covering
+      requirements, commercial discussions, implementation coordination and launch
+      planning.
+    </p>
+  </div>
+</section>
+
+<style>
+  .Pcard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    border-bottom: 1px solid #d9dddb;
+    box-sizing: border-box;
+  }
+
+  .Pcard__media {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .postc {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .Pcard__content {
+    min-width: 0;
+    padding: 1.5rem;
+  }
+
+  .Pcard__content h2,
+  .Pcard__content p {
+    margin: 0 0 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .Pcard {
+      grid-template-columns: 100% 90%;
+      width: 100%;
+      align-items: stretch;
+    }
+
+    .Pcard__media,
+    .postc {
+      height: 100%;
+      min-height: 420px;
+      aspect-ratio: auto;
+    }
+
+    .Pcard__content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2.5rem clamp(1.5rem, 4vw, 3.5rem);
+      max-width: 560px;
+    }
+  }
+</style>

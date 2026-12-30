@@ -1,11 +1,50 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import Header from '../components/Home/Header.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Hero from '../components/Home/Hero.astro';
+import Main from '../components/Home/Main.astro';
+import Card from '../components/Home/card.astro';
+import Card2 from '../components/Home/card2.astro';
+import Card3 from '../components/Home/card3.astro';
+import Card4 from '../components/Home/card4.astro';
+import CardForm from '../components/Home/CardForm.astro';
+import Postcard1 from '../components/Home/postcard.astro';
+import Postcard2 from '../components/Home/postcard2.astro';
+import Form from '../components/Home/Form.astro';
+import Prefoot from '../components/Home/Prefoot.astro';
+import Footer from '../components/Home/Footer.astro';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Not Your Usual Fintech">
+  <Header />
+<Hero />
+  <main class="site-container page-stack">
+    
+    <Main /></main>
+
+    <section class="cards-grid" aria-label="Services">
+      <Card />
+      <Card2 />
+      <Card3 />
+      <Card4 />
+    </section>
+
+    <CardForm />
+    
+    <section class="postcards-grid" aria-label="Guides">
+      <Postcard1 />
+      
+    </section>
+    <section>
+      <Postcard2 />
+    </section>
+
+    <section id="contact">
+      <Form />
+    </section>
+
+    <Prefoot />
+  
+
+  <Footer />
 </Layout>

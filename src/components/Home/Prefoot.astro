@@ -1,0 +1,258 @@
+---
+interface Props {
+  addressLines?: string[];
+  phoneDisplay?: string;
+  phoneHref?: string;
+  hours?: string[];
+  ctaTitle?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  addressLines = ["3rd Floor, 86-90 Paul Street", "EC2A 4NE London"],
+  phoneDisplay = "+44 7448665794",
+  phoneHref = "https://wa.me/447448665794",
+  hours = [
+    "Monday - Friday: 9am - 5pm",
+    "Saturday: Closed",
+    "Sunday: Closed",
+  ],
+  ctaTitle = "Book a discovery call",
+  ctaLabel = "Schedule a call",
+  ctaHref = "#book-call",
+} = Astro.props;
+---
+
+<section class="contact-panel" aria-label="Contact information">
+  <div class="contact-panel__inner">
+    <div class="contact-item">
+      <span class="icon-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" focusable="false">
+          <path
+            d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"
+          />
+        </svg>
+      </span>
+      <h2 id="contact-address-heading" class="item-title">Address</h2>
+      <address class="item-text" aria-labelledby="contact-address-heading">
+        {addressLines.map((line, i) => (
+          <>
+            {line}
+            {i < addressLines.length - 1 && <br />}
+          </>
+        ))}
+      </address>
+    </div>
+
+    <div class="contact-item">
+      <span class="icon-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" focusable="false">
+          <path
+            d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.24 1.01l-2.2 2.2Z"
+          />
+        </svg>
+      </span>
+      <h2 id="contact-phone-heading" class="item-title">Call or WhatsApp</h2>
+      <a
+        class="item-link"
+        href={phoneHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-describedby="contact-phone-heading"
+      >
+        {phoneDisplay} <span class="sr-only">(opens in a new tab)</span>
+      </a>
+    </div>
+
+    <div class="contact-item">
+      <span class="icon-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" focusable="false">
+          <path
+            d="M12 2a10 10 0 1 0 10 10A10.01 10.01 0 0 0 12 2Zm1 10.41 3.3 1.9-.75 1.3L11.5 13V7h1.5v5.41Z"
+          />
+        </svg>
+      </span>
+      <h2 id="contact-hours-heading" class="item-title">Opening hours</h2>
+      <p class="item-text" aria-labelledby="contact-hours-heading">
+        {hours.map((line, i) => (
+          <>
+            {line}
+            {i < hours.length - 1 && <br />}
+          </>
+        ))}
+      </p>
+    </div>
+
+    <div class="contact-cta">
+      <h2 id="contact-cta-heading" class="cta-title">{ctaTitle}</h2>
+      <a
+        class="btn-primary"
+        href={ctaHref}
+        aria-labelledby="contact-cta-heading"
+      >
+        {ctaLabel}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-panel {
+    --bg: #f6f7f6;
+    --accent: #42594e;
+    --accent-hover: #33463d;
+    --text-dark: #2c3330;
+    --text-muted: #58605c;
+
+    width: 100%;
+    padding: 2.5rem 1.5rem;
+    background: var(--bg);
+    color: var(--text-dark);
+    font-family: system-ui, -apple-system, sans-serif;
+    box-sizing: border-box;
+  }
+
+  .contact-panel__inner {
+    max-width: 1200px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2.25rem;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .icon-badge {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    margin-bottom: 0.25rem;
+  }
+
+  .item-title {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .item-text {
+    margin: 0;
+    font-style: normal;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+  }
+
+  .item-link {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  .item-link:hover {
+    color: #232725;
+  }
+
+  .item-link:focus-visible {
+    outline: 3px solid #1f2b29;
+    outline-offset: 3px;
+  }
+
+  .contact-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    width: 100%;
+    max-width: 320px;
+    min-width: 0;
+  }
+
+  .cta-title {
+    margin: 0;
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text-dark);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.5rem;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background-color 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    color: #fff;
+  }
+
+  .btn-primary:focus-visible {
+    outline: 3px solid #1f2b29;
+    outline-offset: 3px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-primary {
+      transition: none;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .contact-panel {
+      padding: 3rem 2.5rem;
+    }
+
+    .contact-panel__inner {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(210px, 1.15fr);
+      align-items: start;
+      text-align: left;
+      gap: 2.5rem;
+    }
+
+    .contact-item,
+    .contact-cta {
+      align-items: flex-start;
+      margin-top: 0;
+      max-width: none;
+    }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+import { Image } from "astro:assets";
+import card4 from "../../assets/Card4.webp";
+---
+
+<article class="Pcard" aria-labelledby="card-embedded-finance-title">
+  <Image
+    class="card1img"
+    src={card4}
+    alt="Finanzas embebidas, cuentas integradas y flujos de pagos internacionales"
+  />
+  <h2 id="card-embedded-finance-title" class="mainh">
+    Embedded finance and international payments
+  </h2>
+  <p class="mainp">
+    Plan how payments, accounts, cards and international money movement can fit
+    into your product and target markets.
+  </p>
+  <a href="/services" class="Hero__btn cardbtn">Explore service</a>
+</article>
+
+<style>
+  .Pcard {
+    min-width: 0;
+  }
+
+  .mainh {
+    margin: 2.5rem auto 1.25rem;
+    line-height: 1.2;
+  }
+
+  .mainp {
+    margin: 0 auto 1.25rem;
+    line-height: 1.65;
+  }
+
+  .cardbtn {
+    margin-top: 1.25rem;
+    text-decoration: none;
+  }
+
+  .cardbtn:focus-visible {
+    outline: 3px solid #1f2b29;
+    outline-offset: 3px;
+  }
+</style>

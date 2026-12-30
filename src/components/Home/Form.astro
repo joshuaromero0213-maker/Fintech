@@ -1,0 +1,184 @@
+<section class="Formulario pdcardbdr" aria-labelledby="enquiry-heading">
+  <div class="Formulario__intro">
+    <h2 id="enquiry-heading" class="mainh">Discuss your fintech programme</h2>
+    <p class="mainp">
+      Tell us what you’re building, where you want to launch and what support you need.
+      Complete the form and we’ll be in touch to arrange a confidential introductory call.
+    </p>
+  </div>
+
+  <div class="Formulario__body">
+    <form
+      class="enquiry-form"
+      method="post"
+      action="#"
+      aria-labelledby="enquiry-heading"
+      aria-describedby="enquiry-status"
+      novalidate
+    >
+      <div class="field">
+        <label for="enquiry-name" class="mainp">
+          Name <span class="req" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="enquiry-name"
+          name="name"
+          type="text"
+          class="inputs"
+          autocomplete="name"
+          required
+          aria-required="true"
+        />
+      </div>
+
+      <div class="field">
+        <label for="enquiry-email" class="mainp">
+          Email address <span class="req" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="enquiry-email"
+          name="email"
+          type="email"
+          class="inputs"
+          autocomplete="email"
+          required
+          aria-required="true"
+        />
+      </div>
+
+      <div class="field">
+        <label for="enquiry-message" class="mainp">
+          Message <span class="req" aria-hidden="true">*</span>
+        </label>
+        <textarea
+          id="enquiry-message"
+          name="message"
+          class="inputs enquiry-textarea"
+          rows="4"
+          required
+          aria-required="true"
+        ></textarea>
+      </div>
+
+      <p id="enquiry-status" class="form-status" role="status" aria-live="polite"></p>
+
+      <button type="submit" class="Hero__btn enquiry-submit">Send enquiry</button>
+    </form>
+
+    <aside class="registered-office" aria-labelledby="registered-office-heading">
+      <h2 id="registered-office-heading" class="mainh">Registered office</h2>
+      <address class="registered-office__address mainp">
+        Not Your Usual Fintech Consultancy is a trading style of IKAROS Consultancy Limited.
+        Registered in England and Wales.<br />
+        Registered Office: 3rd Floor, 86-90 Paul Street, London, EC2A 4NE.
+      </address>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .Formulario {
+    padding-block: 3rem;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+    box-sizing: border-box;
+  }
+
+  .Formulario__intro {
+    margin-bottom: 2rem;
+  }
+
+  .Formulario__intro h2,
+  .Formulario__intro p {
+    margin: 0 0 0.75rem;
+  }
+
+  .Formulario__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  .enquiry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    min-width: 0;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .field .mainp {
+    margin: 0;
+  }
+
+  .req {
+    color: #7a2e2e;
+    font-weight: 600;
+  }
+
+  .inputs {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid #6b7571;
+    border-radius: 2px;
+    background: #fff;
+    color: #1f2926;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 1rem;
+  }
+
+  .inputs:focus-visible {
+    outline: 3px solid #1f2b29;
+    outline-offset: 2px;
+    border-color: #1f2b29;
+  }
+
+  .inputs[aria-invalid="true"] {
+    border-color: #9e2a2b;
+  }
+
+  .enquiry-textarea {
+    min-height: 115px;
+    max-height: 260px;
+    resize: vertical;
+  }
+
+  .form-status {
+    margin: 0;
+    min-height: 1.25rem;
+    font-size: 0.95rem;
+    color: #3f4b47;
+  }
+
+  .enquiry-submit:focus-visible {
+    outline: 3px solid #1f2b29;
+    outline-offset: 3px;
+  }
+
+  .registered-office {
+    min-width: 0;
+  }
+
+  .registered-office h2 {
+    margin: 0 0 0.85rem;
+  }
+
+  .registered-office__address {
+    font-style: normal;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 768px) {
+    .Formulario__body {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: 3.5rem;
+    }
+  }
+</style>

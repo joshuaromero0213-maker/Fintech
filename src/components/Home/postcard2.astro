@@ -1,0 +1,126 @@
+---
+import { Image } from "astro:assets";
+import card1 from "../../assets/mpost1.webp";
+import card2 from "../../assets/mpost2.webp";
+
+const guides = [
+  {
+    id: "guide-uk-card-programme",
+    image: card1,
+    alt: "Guía sobre licencias, estructura y socios para lanzar un programa de tarjetas en Reino Unido",
+    title: "How to Launch a Card Programme in the UK",
+    description:
+      "A practical guide to the licences, programme structure and regulated and technology partners involved in launching a UK card programme.",
+    href: "/article3",
+    label: "Read the guide",
+  },
+  {
+    id: "guide-baas-partner",
+    image: card2,
+    alt: "Guía para evaluar infraestructura BaaS, responsabilidades regulatorias y socios tecnológicos",
+    title: "Choosing the Right BaaS Partner",
+    description:
+      "Key questions to ask when assessing BaaS infrastructure, regulatory responsibilities, commercial terms and implementation support.",
+    href: "/article2",
+    label: "Read the guide",
+  },
+];
+---
+
+<section class="guides-section pdcardbdr" aria-labelledby="guides-heading">
+  <div class="guides-inner">
+    <h2 id="guides-heading" class="mainh guides-heading">
+      Useful guidance for your next decision
+    </h2>
+
+    <div class="guides-grid">
+      {guides.map((guide) => (
+        <article class="guide-card" aria-labelledby={guide.id}>
+          <Image class="postcimg" src={guide.image} alt={guide.alt} />
+          <h3 id={guide.id} class="mainh guide-title">{guide.title}</h3>
+          <p class="mainp guide-desc">{guide.description}</p>
+          <a
+            href={guide.href}
+            class="Hero__btn guide-cta"
+            aria-label={`${guide.label}: ${guide.title}`}
+          >
+            {guide.label}
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .guides-section {
+    padding-block: 3rem;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+    border-bottom: 1px solid #d9dddb;
+    box-sizing: border-box;
+  }
+
+  .guides-inner {
+    max-width: 1140px;
+    margin-inline: auto;
+  }
+
+  .guides-heading {
+    margin: 0 0 2rem;
+    color: #3f4b47;
+  }
+
+  .guides-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+
+  .guide-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .postcimg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .guide-title {
+    margin: 0 0 0.75rem;
+    line-height: 1.25;
+    color: #3f4b47;
+  }
+
+  .guide-desc {
+    margin: 0 0 1.5rem;
+    line-height: 1.55;
+  }
+
+  .guide-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    margin-top: auto;
+    text-decoration: none;
+  }
+
+  .guide-cta:focus-visible {
+    outline: 3px solid #1f2b29;
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 768px) {
+    .guides-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem;
+    }
+  }
+</style>

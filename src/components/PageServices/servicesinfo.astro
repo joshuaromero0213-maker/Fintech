@@ -1,0 +1,181 @@
+---
+import { Image } from "astro:assets";
+import card1 from "../../assets/Card1.webp";
+import card2 from "../../assets/Card2.webp";
+import card3 from "../../assets/Card3.webp";
+
+const services = [
+  {
+    id: "service-payments",
+    image: card1,
+    alt: "Tarjeta de pago y terminal para habilitación de programas de tarjetas y aceptación comercial",
+    title: "Payments",
+    items: [
+      "Card Programme Enablement",
+      "Global Card Programmes",
+      "Merchant Acceptance",
+      "Payment Account Infrastructure",
+    ],
+    description:
+      "Helping businesses define requirements, identify suitable regulated partners and coordinate the launch of scalable payment solutions.",
+  },
+  {
+    id: "service-banking",
+    image: card2,
+    alt: "Infraestructura bancaria, cuentas virtuales IBAN y flujos de pagos internacionales",
+    title: "Banking & Accounts",
+    items: [
+      "Digital Wallets",
+      "Banking-as-a-Service (BaaS)",
+      "Virtual IBANs & Payment Accounts",
+      "International Payments",
+    ],
+    description:
+      "Helping businesses assess banking infrastructure, select suitable providers and coordinate implementation across wallets, accounts and payment rails.",
+  },
+  {
+    id: "service-digital-assets",
+    image: card3,
+    alt: "Infraestructura de activos digitales, liquidación con stablecoins y rampas fiat",
+    title: "Digital Assets",
+    items: [
+      "Digital Asset Infrastructure",
+      "Stablecoin Settlement",
+      "Fiat On/Off Ramp Services",
+      "Self-Custodial Wallet Connectivity",
+    ],
+    description:
+      "Helping businesses define digital asset requirements, identify suitable regulated partners and coordinate stablecoin, wallet and on/off-ramp infrastructure.",
+  },
+];
+---
+
+<section class="services-section" aria-labelledby="services-heading">
+  <div class="services-inner">
+    <header class="services-header">
+      <h2 id="services-heading" class="services-title">Services</h2>
+      <p class="services-lead">
+        Helping businesses access the infrastructure, partnerships and expertise needed
+        to bring innovative financial products to market.
+      </p>
+    </header>
+
+    <div class="Service__Container">
+      {services.map((service) => (
+        <article class="containers" aria-labelledby={service.id}>
+          <div class="service-media">
+            <Image class="card1img" src={service.image} alt={service.alt} />
+          </div>
+
+          <h3 id={service.id} class="service-card-title">{service.title}</h3>
+
+          <ul class="service-list" aria-label={`${service.title} capabilities`}>
+            {service.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+
+          <p class="service-desc">{service.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-section {
+    padding: 3.5rem 1.5rem;
+    box-sizing: border-box;
+  }
+
+  .services-inner {
+    max-width: 1180px;
+    margin-inline: auto;
+  }
+
+  .services-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .services-title {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    color: #3f4b47;
+  }
+
+  .services-lead {
+    margin: 0;
+    max-width: 68ch;
+    color: #565e5a;
+    line-height: 1.6;
+  }
+
+  .Service__Container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .containers {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .service-media {
+    width: 100%;
+    margin-bottom: 1.35rem;
+  }
+
+  .card1img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+
+  .service-card-title {
+    margin: 0 0 1.1rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #3f4b47;
+  }
+
+  .service-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    color: #565e5a;
+    font-size: 0.96rem;
+  }
+
+  .service-desc {
+    margin: 0;
+    color: #565e5a;
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+
+  .containers :global(a:focus-visible),
+  .containers :global(button:focus-visible) {
+    outline: 3px solid #1f2b29;
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 900px) {
+    .services-section {
+      padding: 4rem 2.5rem;
+    }
+
+    .Service__Container {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.25rem;
+      align-items: start;
+    }
+  }
+</style>

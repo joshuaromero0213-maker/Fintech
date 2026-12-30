@@ -13,11 +13,235 @@
 	</body>
 </html>
 
-<style>
+<style is:global>
+
+	:root {
+  --site-max: 1120px;
+  --site-gutter-mobile: 1rem;
+  --site-gutter-desktop: 1.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:root{
+	--btncolor: #4C5A58;
+	--whitebtn: #fff;
+	--defaultext: #fff;
+	--graytext: #bdbdbd;
+}
+
+html,
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.site-container {
+  width: 100%;
+  max-width: var(--site-max);
+  margin-inline: auto;
+  padding-inline: var(--site-gutter-mobile);
+}
+
+.page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding-block: 1.5rem 3rem;
+}
+
+.cards-grid,
+.postcards-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .site-container {
+    padding-inline: var(--site-gutter-desktop);
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .postcards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 	html,
 	body {
 		margin: 0;
 		width: 100%;
 		height: 100%;
 	}
+	
+	
+.Hero {
+  background-image: url("../assets/Heroimg.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 460px;
+  padding: 1.5rem;
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .Hero {
+    background-size: cover;
+    background-position: center;
+	align-items: center;
+  }
+}
+
+.Hero p{
+	color: white;
+	font-size: 1.2rem;
+	
+}
+@media (min-width: 1200px){
+	.Hero p{
+		text-align: center;
+	}
+	.Hero h2{
+		text-align: center;
+	}
+}
+.Hero h2{
+	color: white;
+	font-size: 1.8rem;
+}
+.dwn{
+	margin-top: 30px;
+}
+
+.Hero__btn{
+	background-color: #4C5A58;
+	color: #fff;
+	cursor: pointer;
+	border-style: none;
+	padding: 10px;
+	width: 130px;
+
+}
+    .Hero__btn:hover{
+        background-color: #657876;
+    }
+
+.mainh,.mainp{
+	font-family: sans-serif;
+	color: #4C5A58;
+	
+}
+
+.mainp, .mainh{
+	margin: 35px auto;
+	width: 85%;
+	
+}
+.mainpsub{
+	border-bottom: 1px solid gray;
+}
+
+
+.card1img{
+	display: block;
+	margin: 0 auto;
+	max-width: 85%;
+	max-height: 250px;
+	
+}
+.cardbtn{
+	margin: 0 25px;
+	display: block;
+	border-radius: 10px;
+}
+.Pcard{
+	margin: 30px 0 30px 0;
+	
+}
+.postc{
+	width: 100%;
+	height: 300px;
+}
+.postcimg{
+	height: 150px;
+	width: 90%;
+	margin: 30px auto;
+	display: block;
+	margin: ;
+}
+.inputs{
+	margin: 0 auto;
+	display: block;
+	width: 80%;
+	border: 1px solid #b4b9b8;
+	height: 30px;
+	
+	margin-bottom: 30px;
+
+	
+}
+.minput{
+	height: 150px;
+}
+
+.pdcardbdr{
+	border-bottom: 1px solid #bdbdbd;
+	padding-bottom: 30px;
+}
+.pdcardup{
+	border-top: 1px solid #bdbdbd;
+}
+.hero-card {
+  position: relative;
+  width: 100%;
+  min-height: 540px;
+  border-radius: 0; /* edge-to-edge */
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  background: #1f2b29;
+}
+
+
+  .articlecard{
+    width: 100px;
+    height: 100px;
+    
+  }
+
+
+    .articleimg{
+        width: 95%;
+        height: 200px;
+        display: block;
+        margin: 0 auto;
+    }
+  .mainh {
+  margin: 0 0 14px;
+  line-height: 1.2;
+}
+
+.mainp {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  letter-spacing: -0.005em;
+}
+
+.mainhart{
+	text-decoration: none;
+	color: #424242;
+	font-size: 1.5rem;
+	font-weight: 800;
+}
+
+
 </style>
+

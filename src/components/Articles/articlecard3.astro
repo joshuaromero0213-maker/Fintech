@@ -1,0 +1,94 @@
+---
+import { Image } from "astro:assets";
+import artcard3 from "../../assets/Card1.webp";
+
+const articleTitle =
+  "How to Launch a Card Programme in the UK: Licences, Partnerships and Key Considerations";
+---
+
+<article class="container" aria-labelledby="artcard3-title">
+  <a class="img-link" href="/article3" aria-label={`Read article: ${articleTitle}`}>
+    <Image
+      class="articleimg"
+      src={artcard3}
+      alt="UK card programme enablement, issuing partners and payment terminal"
+    />
+  </a>
+
+  <h3 id="artcard3-title" class="article-heading">
+    <a class="mainhart" href="/article3">
+      {articleTitle}
+    </a>
+  </h3>
+
+  <p class="date">
+    <time datetime="2026-09-07T10:05">7 Sept 2026 10:05</time>
+  </p>
+
+  <p class="mainp mainpart">
+    Launching a card programme can be an exciting step for a fintech or business. It can create new revenue opportunities, strengthen your customer proposition and make payments a more integrated part of the experience you offer.
+  </p>
+
+  <a class="mainp read-more" href="/article3" aria-label={`Read more about ${articleTitle}`}>
+    Read more
+  </a>
+</article>
+
+<style>
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .img-link {
+    display: block;
+    border-radius: 2px;
+  }
+
+  .articleimg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .article-heading {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .mainhart {
+    text-decoration: none;
+  }
+
+  .mainpart,
+  .date {
+    margin: 0;
+    color: #565e5a;
+  }
+
+  .read-more {
+    width: fit-content;
+    text-underline-offset: 3px;
+  }
+
+  .container a:hover {
+    color: #1c2925;
+    text-decoration: underline;
+  }
+
+  .container a:focus-visible {
+    outline: 3px solid #1f2b29;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .mainpart:hover {
+    text-decoration: underline;
+    text-decoration-style: dashed;
+  }
+</style>

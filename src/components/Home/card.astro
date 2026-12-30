@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import card1 from "../../assets/Card1.webp";
+---
+
+<article class="Pcard" aria-labelledby="card-programmes-title">
+  <Image
+    class="card1img"
+    src={card1}
+    alt="Tarjeta financiera y panel de emisión para programas de tarjetas"
+  />
+  <h2 id="card-programmes-title" class="mainh">Card Programmes</h2>
+  <p class="mainp">
+    Explore issuing options, programme structure and the regulated and technology
+    partners needed to take a card proposition forward.
+  </p>
+  <a href="/services" class="Hero__btn cardbtn">Explore service</a>
+</article>
+
+<style>
+  .Pcard {
+    min-width: 0;
+  }
+
+  .mainh {
+    margin: 2.5rem auto 1.25rem;
+    line-height: 1.2;
+  }
+
+  .mainp {
+    margin: 0 auto 1.25rem;
+    line-height: 1.65;
+  }
+
+  .cardbtn {
+    margin-top: 1.25rem;
+    text-decoration: none;
+  }
+
+  .cardbtn:focus-visible {
+    outline: 3px solid #1f2b29;
+    outline-offset: 3px;
+  }
+</style>

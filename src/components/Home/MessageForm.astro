@@ -1,0 +1,158 @@
+<section class="comments-section" aria-labelledby="comments-heading">
+  <form
+    class="enquiry-form"
+    method="post"
+    action="#"
+    aria-labelledby="comments-form-heading"
+    aria-describedby="comment-status"
+    novalidate
+  >
+    <h2 id="comments-form-heading" class="sr-only">Leave a comment</h2>
+
+    <div class="field">
+      <label for="comment-name" class="mainp">
+        Name <span class="req" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="comment-name"
+        name="name"
+        type="text"
+        class="inputs"
+        autocomplete="name"
+        required
+        aria-required="true"
+      />
+    </div>
+
+    <div class="field">
+      <label for="comment-email" class="mainp">Email Address</label>
+      <input
+        id="comment-email"
+        name="email"
+        type="email"
+        class="inputs"
+        autocomplete="email"
+      />
+    </div>
+
+    <div class="field">
+      <label for="comment-message" class="mainp">
+        Message <span class="req" aria-hidden="true">*</span>
+      </label>
+      <textarea
+        id="comment-message"
+        name="message"
+        class="inputs enquiry-textarea"
+        rows="4"
+        required
+        aria-required="true"
+      ></textarea>
+    </div>
+
+    <p id="comment-status" class="comment-status" role="status" aria-live="polite"></p>
+
+    <button type="submit" class="Hero__btn comment-submit">Submit Comment</button>
+  </form>
+
+  <div class="comments-list" aria-live="polite">
+    <h2 id="comments-heading" class="mainh">Comments</h2>
+    <p class="mainp">There are no comments yet</p>
+  </div>
+</section>
+
+<style>
+  .comments-section {
+    padding-bottom: 100px;
+  }
+
+  .enquiry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 85%;
+    margin-inline: auto;
+    box-sizing: border-box;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    position: relative;
+  }
+
+  .field label.mainp {
+    position: static;
+    float: none;
+    margin: 0;
+    width: auto;
+  }
+
+  .req {
+    color: #7a2e2e;
+    font-weight: 600;
+  }
+
+  .inputs {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #6b7571;
+    border-radius: 2px;
+    background-color: #fff;
+    color: #1f2926;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 1rem;
+  }
+
+  .inputs:focus-visible {
+    outline: 3px solid #1f2b29;
+    outline-offset: 2px;
+    border-color: #1f2b29;
+  }
+
+  .inputs[aria-invalid="true"] {
+    border-color: #9e2a2b;
+  }
+
+  .enquiry-textarea {
+    min-height: 150px;
+    max-height: 280px;
+    resize: vertical;
+  }
+
+  .comment-status {
+    margin: 0;
+    min-height: 1.25rem;
+    font-size: 0.95rem;
+    color: #3f4b47;
+  }
+
+  .comment-submit {
+    align-self: flex-start;
+  }
+
+  .comment-submit:focus-visible {
+    outline: 3px solid #1f2b29;
+    outline-offset: 3px;
+  }
+
+  .comments-list {
+    width: 85%;
+    margin: 2rem auto 0;
+    box-sizing: border-box;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

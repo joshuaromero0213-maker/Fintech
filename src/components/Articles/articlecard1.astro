@@ -1,0 +1,94 @@
+---
+import { Image } from "astro:assets";
+import artcard1 from "../../assets/Articles1card.webp";
+
+const articleTitle =
+  "White Label Fintech Solutions: What Can You Launch Without Building from Scratch?";
+---
+
+<article class="container" aria-labelledby="artcard1-title">
+  <a class="img-link" href="/article1" aria-label={`Read article: ${articleTitle}`}>
+    <Image
+      class="articleimg"
+      src={artcard1}
+      alt="White label fintech solutions: branded cards, wallets and payment infrastructure"
+    />
+  </a>
+
+  <h3 id="artcard1-title" class="article-heading">
+    <a class="mainhart" href="/article1">
+      {articleTitle}
+    </a>
+  </h3>
+
+  <p class="date">
+    <time datetime="2026-11-02T16:21">2 Nov 2026 16:21</time>
+  </p>
+
+  <p class="mainp mainpart">
+    Launching a card programme, digital wallet or payment solution doesn't have to mean building the technology from scratch. White label fintech solutions allow businesses to bring financial products to market under their own brand using established infrastructure.
+  </p>
+
+  <a class="mainp read-more" href="/article1" aria-label={`Read more about ${articleTitle}`}>
+    Read more
+  </a>
+</article>
+
+<style>
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .img-link {
+    display: block;
+    border-radius: 2px;
+  }
+
+  .articleimg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .article-heading {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .mainhart {
+    text-decoration: none;
+  }
+
+  .mainpart,
+  .date {
+    margin: 0;
+    color: #565e5a;
+  }
+
+  .read-more {
+    width: fit-content;
+    text-underline-offset: 3px;
+  }
+
+  .container a:hover {
+    color: #1c2925;
+    text-decoration: underline;
+  }
+
+  .container a:focus-visible {
+    outline: 3px solid #1f2b29;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .mainpart:hover {
+    text-decoration: underline;
+    text-decoration-style: dashed;
+  }
+</style>

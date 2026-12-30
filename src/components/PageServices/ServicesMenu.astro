@@ -1,0 +1,53 @@
+---
+const posts = [
+  { href: "/article1", title: "White Label Fintech Solutions" },
+  { href: "/article2", title: "Banking as a Service (BaaS)" },
+  { href: "/article3", title: "Launching a Card Programme in the UK" },
+];
+
+const { current = "" } = Astro.props;
+const index = posts.findIndex((post) => post.href === current);
+const prev = index > 0 ? posts[index - 1] : null;
+const next = index >= 0 && index < posts.length - 1 ? posts[index + 1] : null;
+---
+
+{ (prev || next) && (
+  <nav class="article-nav" aria-label="Article navigation">
+    {prev ? (
+      <a class="article-nav__link mainp" href={prev.href}>&laquo; Previous</a>
+    ) : (
+      <span class="article-nav__spacer" aria-hidden="true"></span>
+    )}
+
+    {next ? (
+      <a class="article-nav__link mainp" href={next.href}>Next &raquo;</a>
+    ) : (
+      <span class="article-nav__spacer" aria-hidden="true"></span>
+    )}
+  </nav>
+)}
+
+<style>
+  .article-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    
+    margin: 2.5rem auto 1.5rem;
+    
+    border-top: 1px solid #d4d4d4;
+    box-sizing: border-box;
+  }
+
+  .article-nav__link {
+    color: #2f413c;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin: 0;
+  }
+
+  .article-nav__spacer {
+    flex: 1;
+  }
+</style>

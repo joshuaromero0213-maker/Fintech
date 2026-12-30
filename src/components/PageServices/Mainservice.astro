@@ -1,0 +1,129 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import imgservices from "../../assets/serviceimg1.webp";
+---
+
+<Layout
+  title="Services | Not Your Usual Fintech Consultancy"
+  description="Independent fintech advisory covering card programmes, BaaS, payment accounts, digital wallets, embedded finance, international payments and digital asset infrastructure."
+>
+  <section class="service__container" aria-labelledby="services-heading">
+    <div class="service__inner">
+      <h1 id="services-heading" class="service__title">
+        Fintech advisory built around your requirements
+      </h1>
+
+      <figure class="img__container">
+        <Image
+          class="card1img"
+          src={imgservices}
+          alt="Arquitectura de programas de tarjetas y coordinación de socios fintech"
+        />
+      </figure>
+
+      <p class="mainpservice">
+        Not Your Usual Fintech is an independent consultancy helping fintechs, SaaS
+        platforms, telecom providers and growth-stage businesses define the
+        infrastructure and partnerships needed to launch or expand financial
+        products.
+      </p>
+
+      <p class="mainpservice">
+        Our support covers card programmes, BaaS, payment accounts, digital wallets,
+        embedded finance, international payments and digital asset infrastructure—from
+        initial requirements and partner assessment through to implementation
+        coordination.
+      </p>
+
+      <a class="service__btn" href="/consult">Book a Discovery Call</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .service__container {
+    background-color: var(--btncolor);
+    padding: 56px 20px;
+    box-sizing: border-box;
+  }
+
+  .service__inner {
+    width: 100%;
+    max-width: 600px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .service__title {
+    color: #eef2f1;
+    margin: 0 0 6px;
+    text-align: left;
+    font-size: clamp(1.9rem, 3vw, 2.55rem);
+    line-height: 1.15;
+    font-weight: 700;
+  }
+
+  .img__container {
+    width: 100%;
+    margin: 0;
+  }
+
+  .card1img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .mainpservice {
+    color: #e4eae8;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    text-align: left;
+  }
+
+  .service__btn {
+    padding: 14px 26px;
+    background-color: var(--whitebtn);
+    text-decoration: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: 12px auto 0;
+    width: fit-content;
+    color: var(--btncolor);
+    font-weight: 600;
+    border-radius: 2px;
+    transition: background-color 160ms ease;
+  }
+
+  .service__btn:hover {
+    background-color: rgb(202, 207, 204);
+  }
+
+  .service__btn:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service__btn {
+      transition: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .service__container {
+      padding: 72px 32px;
+    }
+
+    .service__inner {
+      max-width: 600px;
+    }
+  }
+</style>

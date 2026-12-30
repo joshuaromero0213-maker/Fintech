@@ -1,0 +1,200 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import mainimg from "../../../assets/Card2.webp";
+
+const title = "How to Choose the Right Banking-as-a-Service (BaaS) Partner";
+const description =
+  "A practical guide to evaluating BaaS providers across regulatory structure, payment rails, commercial models, APIs and long-term scalability.";
+---
+
+<Layout title={title} description={description}>
+  <article class="article-container" aria-labelledby="article-heading">
+    <header class="article-header">
+      <h1 id="article-heading" class="article-title">{title}</h1>
+      <p class="article-date">
+        Published on <time datetime="2026-10-05T14:52">5 October 2026 at 14:52</time>
+      </p>
+    </header>
+
+    <figure class="article-media">
+      <Image
+        class="article-hero-img"
+        src={mainimg}
+        alt="Banking-as-a-Service (BaaS) infrastructure, accounts, cards and payment rails"
+      />
+    </figure>
+
+    <p class="article-text">Banking as a Service (BaaS) has made it easier for fintechs and other businesses to introduce financial products without having to build the underlying infrastructure themselves.</p>
+
+    <p class="article-text">But choosing the right provider isn't simply about finding a platform that offers accounts, payments, cards or digital wallets.</p>
+
+    <p class="article-text">The real challenge is understanding whether the infrastructure, regulatory arrangements, commercial model and partnerships can actually support what you're trying to achieve.</p>
+
+    <p class="article-text">Experience across banking infrastructure, card issuing and payments shows how challenging it can be for businesses to navigate different providers, regulatory structures and commercial arrangements. Businesses can spend considerable time evaluating solutions only to find that the infrastructure does not fully support their business model, target market or commercial expectations.</p>
+
+    <p class="article-text">And it's not always because the technology is wrong.</p>
+
+    <p class="article-text">Sometimes the proposed regulatory structure doesn't work. Sometimes a provider doesn't support the customer segment or market the business wants to serve. Other times, the functionality is there, but the costs make the proposition difficult to scale.</p>
+
+    <p class="article-text">At Not Your Usual Fintech Consultancy, we help businesses work through these challenges, from defining their proposition and understanding the infrastructure they need to evaluating providers, commercial models and potential partnerships.</p>
+
+    <h2 class="article-h2">So, what should businesses really be looking at when choosing a BaaS provider?</h2>
+
+    <h3 class="article-h3">1. Start with the business proposition, not the provider</h3>
+    <p class="article-text">Before approaching BaaS providers, it's worth spending time understanding exactly what you're trying to offer and who you're trying to serve.</p>
+    <p class="article-text">Are you building a product for consumers or businesses? Do your customers need payment accounts, UK account details or IBANs? Will they need to hold different currencies, make international payments or access physical and virtual cards?</p>
+    <p class="article-text">And perhaps more importantly, what problem are you actually trying to solve?</p>
+    <p class="article-text">These questions might sound obvious, but they influence everything from the infrastructure and regulatory requirements to the commercial model.</p>
+    <p class="article-text">A provider that works perfectly well for a UK-focused payments proposition may not be suitable for a business looking to offer multicurrency wallets and cross-border payments.</p>
+    <p class="article-text">That's why I always think it's better to start with the proposition and identify the right infrastructure afterwards, rather than choosing a provider and trying to build your product around what it can offer.</p>
+
+    <h3 class="article-h3">2. Understand what banking as a service providers actually offer</h3>
+    <p class="article-text">One of the things that can make BaaS confusing is that the term is often used to describe quite different services.</p>
+    <p class="article-text">A bank, an Electronic Money Institution (EMI), a payment institution and a technology provider may all form part of a financial services proposition, but they don't perform the same roles.</p>
+    <p class="article-text">For example, a payment account provided through an EMI isn't necessarily the same as a traditional bank account. The regulatory arrangements and protections relating to customer funds can be different.</p>
+    <p class="article-text">Similarly, offering IBANs doesn't automatically mean a provider can support every type of international payment, currency or jurisdiction.</p>
+    <p class="article-text">It's important to understand who's actually providing each service, how funds are held or safeguarded, which payment rails are available and who is responsible for the different regulatory and operational activities.</p>
+    <p class="article-text">You also need to know which capabilities are delivered directly and which depend on third-party partners.</p>
+    <p class="article-text">This is particularly important when several providers are involved, because while the customer may see one product, the underlying structure could be considerably more complicated.</p>
+
+    <h3 class="article-h3">3. Different businesses need different solutions</h3>
+    <p class="article-text">Consider a UK fintech looking to provide payment accounts to small businesses.</p>
+    <p class="article-text">It might need UK account details, access to Faster Payments and Bacs, straightforward onboarding, reporting and reconciliation.</p>
+    <p class="article-text">Now compare that with a business wanting to launch multicurrency digital wallets, branded cards and international payments across several markets.</p>
+    <p class="article-text">That could require additional regulated partners, foreign exchange capabilities, cross-border payment infrastructure, card issuing and different settlement arrangements.</p>
+    <p class="article-text">Both businesses might be exploring BaaS solutions for fintechs, but their requirements are very different.</p>
+    <p class="article-text">And this is why there isn't necessarily one provider that can do everything, or one structure that's right for every business.</p>
+    <p class="article-text">Sometimes a single provider can support most of the requirements. In other cases, combining services from different partners makes more sense.</p>
+    <p class="article-text">The key is understanding which approach gives the business the functionality, flexibility and commercial model it needs without creating unnecessary complexity.</p>
+
+    <h3 class="article-h3">4. Don't overlook the regulatory and operational side</h3>
+    <p class="article-text">Technology is only one part of launching a financial services proposition.</p>
+    <p class="article-text">You also need to understand the regulatory arrangements and who's responsible for what.</p>
+    <p class="article-text">Depending on the structure, your business may need its own regulatory permissions or may be able to operate within an appropriately structured arrangement involving a regulated partner. That depends on the activities being carried out and the markets involved.</p>
+    <p class="article-text">There are also practical considerations that can easily get overlooked during the early stages.</p>
+    <p class="article-text">Who manages customer onboarding and verification? Who handles transaction monitoring, fraud alerts and complaints? What happens when a payment fails, a customer needs support or there's an issue with reconciliation?</p>
+    <p class="article-text">And if something goes wrong with one of the providers, how does that affect your customers?</p>
+    <p class="article-text">These are the sorts of questions that need to be addressed early on.</p>
+    <p class="article-text">A good technology platform is important, but so is having clear responsibilities, reliable operational processes and the right agreements in place.</p>
+
+    <h3 class="article-h3">5. Look beyond the technology and APIs</h3>
+    <p class="article-text">APIs, functionality and integration capabilities are obviously important when comparing providers.</p>
+    <p class="article-text">But they're only part of the picture.</p>
+    <p class="article-text">I'd also want to understand whether the provider has experience supporting similar business models, whether it accepts the intended customer segment and how it approaches onboarding, implementation and ongoing support.</p>
+    <p class="article-text">Then there are questions around reporting, reconciliation, transaction limits, payment processing times and operational dependencies.</p>
+    <p class="article-text">For example, a provider might offer international payments, but which countries and currencies are actually supported? What payment rails are used? Are there restrictions on the types of transactions or customers?</p>
+    <p class="article-text">It's also worth understanding how the provider manages incidents, service changes and potential migrations.</p>
+    <p class="article-text">A solution can look excellent during a demonstration but become considerably more complicated once you start working through the actual implementation requirements.</p>
+
+    <h3 class="article-h3">6. Make sure the numbers work</h3>
+    <p class="article-text">This is one of the areas I think businesses sometimes underestimate.</p>
+    <p class="article-text">A provider may have everything you need from a technical perspective, but that doesn't automatically mean the commercial model is right.</p>
+    <p class="article-text">There could be implementation fees, monthly platform charges, account fees, transaction costs, foreign exchange margins, minimum commitments and additional charges for certain services.</p>
+    <p class="article-text">These can vary quite significantly between providers.</p>
+    <p class="article-text">It's important to model the costs against realistic customer numbers and transaction volumes, particularly during the early stages when the business is still growing.</p>
+    <p class="article-text">What happens if customer acquisition is slower than expected? What if transaction volumes are lower than forecast? Are there minimum monthly charges regardless of usage?</p>
+    <p class="article-text">And as the business grows, do the unit economics improve or do additional costs start to appear?</p>
+    <p class="article-text">It's much better to understand these things before signing an agreement than to discover later that the economics don't support the business.</p>
+
+    <h3 class="article-h3">7. Think about where the business is going</h3>
+    <p class="article-text">You might only need payment accounts and domestic payments today, but what happens if you want to introduce cards, additional currencies or international payments in the future?</p>
+    <p class="article-text">You don't necessarily need to build everything from day one.</p>
+    <p class="article-text">However, you should understand whether the infrastructure you've chosen can support your longer-term plans or whether you'll eventually need additional partners and integrations.</p>
+    <p class="article-text">I'd also look at how dependent the business becomes on a particular provider.</p>
+    <p class="article-text">If you needed to change partners in the future, how difficult would that be? What happens to customer accounts, transaction data and existing integrations?</p>
+    <p class="article-text">These are important considerations, particularly if you're building a proposition that you expect to scale.</p>
+    <p class="article-text">The aim should be to choose infrastructure that works for the business today without unnecessarily limiting its options tomorrow.</p>
+
+    <h3 class="article-h3">8. Remember the customer experience</h3>
+    <p class="article-text">From the customer's perspective, it doesn't really matter how many providers are involved behind the scenes.</p>
+    <p class="article-text">They simply expect the product to work.</p>
+    <p class="article-text">They want to be onboarded without unnecessary delays, access their funds, make payments and receive support when something goes wrong.</p>
+    <p class="article-text">Whether that experience depends on one provider or several, the customer sees it as one service.</p>
+    <p class="article-text">That's why choosing the right banking and payments infrastructure isn't just a technical decision.</p>
+    <p class="article-text">It affects the customer experience, operational efficiency and ultimately the reputation of the business.</p>
+
+    <h2 class="article-h2">Choosing the right BaaS partner is about finding the right fit</h2>
+    <p class="article-text">There are plenty of companies offering banking and payment infrastructure, and many have excellent products.</p>
+    <p class="article-text">The difficult part is working out which ones genuinely fit your business and how the different services need to come together.</p>
+    <p class="article-text">The key is finding an approach that balances the right capabilities, commercial arrangements and partnerships, while giving the business flexibility to grow and adapt over time.</p>
+    <p class="article-text">At Not Your Usual Fintech Consultancy, we help fintechs and other businesses navigate these decisions.</p>
+    <p class="article-text">We work with clients to understand what they're trying to achieve, define their requirements, assess the available infrastructure, evaluate commercial and operational considerations, and identify suitable banking, payments and technology partners.</p>
+    <p class="article-text">Our involvement doesn't have to stop at making an introduction. We can also help coordinate discussions, work through requirements and support the process of turning an idea into a proposition that's ready to move forward.</p>
+    <p class="article-text">Whether you're launching something new, looking to replace an existing provider or considering expansion into new markets, having the right infrastructure and partnerships in place can make a real difference.</p>
+
+    <h2 class="article-h2">Need Help Choosing the Right BaaS Partner?</h2>
+    <p class="article-text">We help businesses define requirements, assess infrastructure and evaluate the commercial, operational and regulatory considerations behind a successful BaaS programme.</p>
+    <p class="article-text">If you are launching a new proposition, replacing a provider or expanding into new markets, we can help you identify suitable partners and establish the right next steps.</p>
+    <p class="article-text"><a href="/consult">Discuss your requirements</a></p>
+  </article>
+</Layout>
+
+<style>
+  .article-container {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+    box-sizing: border-box;
+    font-family: sans-serif;
+  }
+
+  .article-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .article-title {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+    line-height: 1.18;
+    color: #3f4b47;
+  }
+
+  .article-date {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #565e5a;
+  }
+
+  .article-media {
+    margin: 0 0 2rem;
+  }
+
+  .article-hero-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .article-h2 {
+    margin: 2.25rem 0 0.85rem;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    color: #3f4b47;
+  }
+
+  .article-h3 {
+    margin: 1.75rem 0 0.65rem;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    color: #3f4b47;
+  }
+
+  .article-text {
+    margin: 0 0 1.2rem;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: #4f5955;
+  }
+
+  .article-container a {
+    color: #4c5a58;
+  }
+
+  .article-container a:focus-visible {
+    outline: 3px solid #1f2b29;
+    outline-offset: 3px;
+  }
+</style>

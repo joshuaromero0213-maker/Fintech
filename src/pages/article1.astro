@@ -1,0 +1,16 @@
+---
+import Header from "../components/Home/Header.astro";
+import Footer from "../components/Home/Footer.astro";
+import Layout from "../layouts/Layout.astro";
+import MessageForm from "../components/Home/MessageForm.astro";
+import Article1 from "../components/Articles/articles/article1.astro";
+import ServicesMenu from "../components/PageServices/ServicesMenu.astro";
+---
+
+<Layout>
+  <Header />
+  <Article1 />
+  <ServicesMenu current="/article1" />
+  <MessageForm />
+  <Footer />
+</Layout>

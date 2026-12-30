@@ -1,0 +1,81 @@
+<section class="expectation__container" aria-labelledby="expectation-heading">
+  <h2 id="expectation-heading" class="h2">What to Expect</h2>
+
+  <ul class="Explist" aria-label="What to expect during the call">
+    <li>
+      <span class="exp-check" aria-hidden="true">✓</span>
+      <span>A confidential discussion about your business and goals</span>
+    </li>
+    <li>
+      <span class="exp-check" aria-hidden="true">✓</span>
+      <span>Insights into the payments and fintech ecosystem</span>
+    </li>
+    <li>
+      <span class="exp-check" aria-hidden="true">✓</span>
+      <span>Guidance on potential partners and infrastructure options</span>
+    </li>
+    <li>
+      <span class="exp-check" aria-hidden="true">✓</span>
+      <span>Next steps tailored to your specific requirements</span>
+    </li>
+  </ul>
+
+  <p class="exp-note">
+    There is no obligation and no sales pitch. Just a practical conversation focused on helping you move forward with confidence.
+  </p>
+</section>
+
+<style>
+  .expectation__container {
+    width: min(95%, 560px);
+    margin-inline: auto;
+    padding: 2.25rem 1.25rem;
+    background-color: #ffffff;
+    box-sizing: border-box;
+  }
+
+  .expectation__container h2 {
+    margin: 0 0 1.5rem;
+    color: #3f4b47;
+    text-align: center;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    line-height: 1.2;
+  }
+
+  .Explist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    color: #565e5a;
+    line-height: 1.5;
+  }
+
+  .Explist li {
+    display: grid;
+    grid-template-columns: 1.2rem minmax(0, 1fr);
+    gap: 0.5rem;
+    align-items: start;
+  }
+
+  .exp-check {
+    color: #3f4b47;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .exp-note {
+    margin: 1.75rem 0 0;
+    color: #565e5a;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .expectation__container :global(a:focus-visible),
+  .expectation__container :global(button:focus-visible) {
+    outline: 3px solid #1f2b29;
+    outline-offset: 3px;
+  }
+</style>

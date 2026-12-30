@@ -1,0 +1,138 @@
+<section class="pdcardbdr" aria-labelledby="process-intro-heading">
+  <div class="intro">
+    <h2 id="process-intro-heading" class="mainh">From idea to implementation</h2>
+    <p class="mainp">
+      We help businesses turn fintech ideas into structured programmes by clarifying
+      the proposition, defining requirements, identifying suitable regulated and
+      technology partners, and coordinating the work needed to move towards launch.
+    </p>
+  </div>
+
+  <nav class="mainborder" aria-label="Implementation steps">
+    <ol class="steps-list">
+      <li class="step">
+        <h3 class="mainh step-title">Define the proposition</h3>
+        <p class="mainp">
+          Clarify your target customers, markets, product requirements and commercial
+          goals before approaching providers.
+        </p>
+      </li>
+
+      <li class="step">
+        <h3 class="mainh step-title">Find suitable partners</h3>
+        <p class="mainp">
+          Assess regulated, banking, payments and technology partners against your
+          business model and requirements.
+        </p>
+      </li>
+
+      <li class="step">
+        <h3 class="mainh step-title">Coordinate delivery</h3>
+        <p class="mainp">
+          Bring together partner discussions, requirements, integrations, testing and
+          launch planning to keep the programme moving forward.
+        </p>
+      </li>
+    </ol>
+  </nav>
+
+  <section class="support-section" aria-labelledby="support-heading">
+    <h2 id="support-heading" class="mainh">Practical support for fintech programmes</h2>
+    <p class="mainp">
+      We help businesses define their requirements, identify suitable regulated
+      and technology partners, and coordinate delivery across cards, accounts,
+      wallets, embedded finance and digital asset propositions.
+    </p>
+
+    <!-- Aquí van tus 4 tarjetas con imagen cuando las agregues -->
+    <div class="support-grid" role="list" aria-label="Key service areas"></div>
+  </section>
+</section>
+
+<style>
+  .pdcardbdr {
+    --card-px: 20px;
+    padding-inline: var(--card-px);
+    box-sizing: border-box;
+  }
+
+  .intro {
+    padding-block: 24px;
+    border-bottom: 1px solid #d9dddb;
+  }
+
+  .mainborder {
+    padding-block: 28px 34px;
+    border-bottom: 1px solid #d9dddb;
+    box-sizing: border-box;
+  }
+
+  .steps-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    min-width: 0;
+    padding-block: 12px;
+  }
+
+  .step-title {
+    margin-top: 0;
+  }
+
+  .support-section {
+    padding-block: 28px 34px;
+  }
+
+  .support-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .mainborder :global(strong),
+  .step :global(strong) {
+    color: #3f4b47;
+    font-weight: 600;
+  }
+
+  .pdcardbdr :global(a:focus-visible),
+  .pdcardbdr :global(button:focus-visible) {
+    outline: 3px solid #1f2b29;
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 768px) {
+    .steps-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: 0;
+    }
+
+    .steps-list .step {
+      padding-inline: 1.75rem;
+    }
+
+    .steps-list .step:first-child {
+      padding-left: 0;
+    }
+
+    .steps-list .step:last-child {
+      padding-right: 0;
+    }
+
+    .steps-list .step + .step {
+      border-left: 1px solid #d9dddb;
+    }
+
+    .support-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

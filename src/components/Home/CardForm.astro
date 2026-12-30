@@ -1,0 +1,563 @@
+---
+// src/components/CardForm.astro
+---
+
+<section class="card-widget" id="card-wizard">
+  <div class="widget-hero">
+    <div class="hero-top">
+      <div>
+        <h2 class="brand-title">NOT YOUR USUAL FINTECH</h2>
+        <p class="brand-sub">FINTECH PROGRAMME CONSULTANCY</p>
+      </div>
+      <div class="hero-controls">
+        <span class="pill-badge">PARTNER LED</span>
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active">English</button>
+          <button type="button" class="lang-btn">Español</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-visual" aria-hidden="true">
+      <div class="gold-card">
+        <span class="gc-title">GLOBAL CARD</span>
+        <span class="gc-mid">GLOBAL · DIGITAL ·<br />CONNECTED</span>
+        <div class="gc-bottom">
+          <span class="gc-num">···· 2048</span>
+          <span class="gc-logo">CARD</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="hero-headline">The right programme. The right partners.</h3>
+    <p class="hero-desc">
+      We help fintechs shape global card propositions and connect with suitable regulated issuing and infrastructure partners.
+    </p>
+  </div>
+
+  <div class="widget-body">
+    <div class="progress-meta">
+      <span class="step-counter">01 / 05</span>
+      <span class="step-tag">YOUR USE CASE</span>
+    </div>
+
+    <div class="progress-bars">
+      <span class="bar active"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+
+    <h4 class="step-question">Who do you want to serve?</h4>
+    <p class="step-subtitle">Choose a business type to explore a potential card programme.</p>
+
+    <div class="options-grid">
+      <button type="button" class="option-btn selected">Fintech &amp; wallet</button>
+      <button type="button" class="option-btn">Freelancer platform</button>
+      <button type="button" class="option-btn">Global payroll</button>
+      <button type="button" class="option-btn">Digital platform</button>
+    </div>
+
+    <div class="info-callout">
+      <strong class="callout-title">Add global card spending to your wallet</strong>
+      <p class="callout-desc">
+        Offer eligible customers card spending linked to approved stablecoin funding.
+      </p>
+    </div>
+
+    <div class="nav-actions">
+      <button type="button" class="btn-back" disabled>← Back</button>
+      <button type="button" class="btn-next">Next stage →</button>
+    </div>
+
+    <p class="widget-disclaimer">
+      Programme availability, partners, markets, features and compliance requirements depend on scope, partner approval and applicable regulations. Card visual is illustrative.
+    </p>
+  </div>
+</section>
+
+<script is:inline src="/card-wizard.js"></script>
+
+<style is:global>
+  #card-wizard {
+    --dark: #161614;
+    --gold: #a98b4e;
+    --gold-light: #e7d8b1;
+    --surface: #ffffff;
+    --callout-bg: #f3f1eb;
+    --border: #e4e1d8;
+    --text: #1c1c1a;
+    --muted: #66635b;
+
+    max-width: 780px;
+    margin: 0 auto;
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  #card-wizard .widget-hero {
+    background: radial-gradient(circle at top center, #2a271f 0%, var(--dark) 62%);
+    color: #fff;
+    padding: 2rem 2.25rem 2.5rem;
+    text-align: center;
+  }
+
+  #card-wizard .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    text-align: left;
+  }
+
+  #card-wizard .brand-title {
+    margin: 0;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    font-weight: 800;
+  }
+
+  #card-wizard .brand-sub {
+    margin: 0.25rem 0 0;
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    color: var(--gold-light);
+    opacity: 0.9;
+  }
+
+  #card-wizard .hero-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.6rem;
+  }
+
+  #card-wizard .pill-badge {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+  }
+
+  #card-wizard .lang-switch {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  #card-wizard .lang-btn {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 6px;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  #card-wizard .lang-btn.active {
+    background: var(--gold-light);
+    color: #161614;
+    border-color: var(--gold-light);
+  }
+
+  #card-wizard .card-visual {
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0 1.75rem;
+  }
+
+  #card-wizard .gold-card {
+    width: min(100%, 270px);
+    aspect-ratio: 1.58 / 1;
+    border-radius: 14px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    color: #1f1a10;
+    background: linear-gradient(135deg, #c2a25d 0%, #f1e1b6 48%, #a6813e 100%);
+    transform: rotate(-4deg);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+  }
+
+  #card-wizard .gc-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+  }
+
+  #card-wizard .gc-mid {
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    opacity: 0.85;
+  }
+
+  #card-wizard .gc-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  #card-wizard .gc-num {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+
+  #card-wizard .gc-logo {
+    font-size: 1.3rem;
+    font-weight: 900;
+    font-style: italic;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  #card-wizard .hero-headline {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+    font-weight: 800;
+  }
+
+  #card-wizard .hero-desc {
+    max-width: 520px;
+    margin: 0 auto;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  #card-wizard .widget-body {
+    padding: 1.65rem 1.4rem 1.85rem;
+    color: var(--text);
+  }
+
+  #card-wizard .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.6rem;
+  }
+
+  #card-wizard .step-counter {
+    color: var(--gold);
+  }
+
+  #card-wizard .step-tag {
+    color: var(--muted);
+  }
+
+  #card-wizard .progress-bars {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.45rem;
+    margin-bottom: 1.4rem;
+  }
+
+  #card-wizard .bar {
+    height: 4px;
+    border-radius: 999px;
+    background: #e5e3dc;
+  }
+
+  #card-wizard .bar.active {
+    background: var(--gold);
+  }
+
+  #card-wizard .step-question {
+    margin: 0 0 0.45rem;
+    font-size: clamp(1.5rem, 4.5vw, 1.9rem);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  #card-wizard .step-subtitle {
+    margin: 0 0 1.25rem;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  /* Grid 2x2 fijo como en la referencia */
+  #card-wizard .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 1rem;
+  }
+
+  #card-wizard .option-btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 76px;
+    padding: 0.95rem 1rem;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.25;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+  }
+
+  #card-wizard .option-btn:hover {
+    border-color: var(--gold);
+  }
+
+  #card-wizard .option-btn.selected {
+    border-color: var(--gold);
+    background: #f8f5ec;
+  }
+
+  #card-wizard .info-callout {
+    background: var(--callout-bg);
+    border-left: 3.5px solid var(--gold);
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+    margin-bottom: 1.25rem;
+  }
+
+  #card-wizard .callout-title {
+    display: block;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    font-weight: 800;
+    margin-bottom: 0.35rem;
+  }
+
+  #card-wizard .callout-desc {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.48;
+    color: #4f4c45;
+  }
+
+  #card-wizard .nav-actions {
+    display: flex;
+    gap: 0.65rem;
+    align-items: stretch;
+  }
+
+  #card-wizard .btn-back {
+    padding: 0.9rem 1.15rem;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: #9b978d;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  #card-wizard .btn-back:not(:disabled) {
+    color: var(--text);
+  }
+
+  #card-wizard .btn-back:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  #card-wizard .btn-next {
+    flex: 1;
+    padding: 0.9rem 1.25rem;
+    border-radius: 14px;
+    border: none;
+    background: #232220;
+    color: #fff;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  #card-wizard .widget-disclaimer {
+    margin: 1.1rem 0 0;
+    text-align: center;
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  @media (min-width: 640px) {
+    #card-wizard .widget-body {
+      padding: 1.85rem 2.25rem 2.1rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    #card-wizard .widget-hero {
+      padding: 1.5rem 1.25rem;
+    }
+
+    #card-wizard .hero-top {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    #card-wizard .hero-controls {
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    #card-wizard .options-grid.grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+#card-wizard .options-grid.stack-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+#card-wizard .funding-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+#card-wizard .asset-pills {
+  display: flex;
+  gap: 0.45rem;
+}
+
+#card-wizard .asset-pill {
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#card-wizard .asset-pill.active {
+  background: #232220;
+  border-color: #232220;
+  color: #fff;
+}
+
+#card-wizard .amount-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+#card-wizard .amount-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  font-size: 1rem;
+  color: var(--text);
+  background: #fff;
+}
+
+#card-wizard .value-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  background: var(--callout-bg);
+  border-left: 3.5px solid var(--gold);
+  border-radius: 12px;
+  padding: 0.95rem 1.15rem;
+}
+
+#card-wizard .value-meta {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+#card-wizard .value-amount {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+#card-wizard .stage-card,
+#card-wizard .delivery-card {
+  width: 100%;
+  text-align: left;
+  padding: 0.95rem 1.1rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+
+#card-wizard .delivery-card {
+  cursor: default;
+}
+
+#card-wizard .stage-card.selected {
+  border-color: var(--gold);
+  background: #f8f5ec;
+}
+
+#card-wizard .stage-title {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 800;
+  margin-bottom: 0.2rem;
+}
+
+#card-wizard .stage-desc {
+  display: block;
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.42;
+  color: #4f4c45;
+}
+
+#card-wizard .advance-btn,
+#card-wizard .cta-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.95rem 1.25rem;
+  border-radius: 14px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#card-wizard .advance-btn {
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--text);
+}
+
+#card-wizard .cta-primary {
+  border: none;
+  background: #232220;
+  color: #fff;
+}
+  }
+</style>
