@@ -1,0 +1,68 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  title: string;
+  description: string;
+  image: ImageMetadata;
+  alt: string;
+  href?: string;
+  ctaLabel?: string;
+  id: string;
+}
+
+const {
+  title,
+  description,
+  image,
+  alt,
+  href = "/services",
+  ctaLabel = "Explore service",
+  id,
+} = Astro.props;
+---
+
+<article class="Pcard" aria-labelledby={id}>
+  <Image class="card1img" src={image} alt={alt} />
+  <h2 id={id} class="mainh">{title}</h2>
+  <p class="mainp">{description}</p>
+  <a href={href} class="Hero__btn cardbtn">{ctaLabel}</a>
+</article>
+
+<style>
+  .Pcard {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+  }
+
+.card1img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+  .mainh {
+    margin: 2.5rem auto 1.25rem;
+    line-height: 1.2;
+  }
+
+  .mainp {
+    margin: 0 auto 1.25rem;
+    line-height: 1.65;
+  }
+
+  .cardbtn {
+    margin-top: auto;
+    align-self: flex-start;
+    text-decoration: none;
+  }
+
+  .cardbtn:focus-visible {
+    outline: 3px solid #1f2b29;
+    outline-offset: 3px;
+  }
+</style>

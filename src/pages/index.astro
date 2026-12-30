@@ -3,38 +3,72 @@ import Header from '../components/Home/Header.astro';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Home/Hero.astro';
 import Main from '../components/Home/Main.astro';
-import Card from '../components/Home/card.astro';
-import Card2 from '../components/Home/card2.astro';
-import Card3 from '../components/Home/card3.astro';
-import Card4 from '../components/Home/card4.astro';
+import ServiceCard from '../components/Home/ServiceCard.astro';
 import CardForm from '../components/Home/CardForm.astro';
 import Postcard1 from '../components/Home/postcard.astro';
 import Postcard2 from '../components/Home/postcard2.astro';
 import Form from '../components/Home/Form.astro';
 import Prefoot from '../components/Home/Prefoot.astro';
 import Footer from '../components/Home/Footer.astro';
+
+import card1 from '../assets/Card1.webp';
+import card2 from '../assets/Card2.webp';
+import card3 from '../assets/Card3.webp';
+import card4 from '../assets/Card4.webp';
+
+const cards = [
+  {
+    id: 'card-card-programmes',
+    title: 'Card programmes',
+    description:
+      'Explore issuing options, programme structure and the regulated and technology partners needed to take a card proposition forward.',
+    image: card1,
+    alt: 'Programas de tarjetas y terminal de pago',
+  },
+  {
+    id: 'card-baas',
+    title: 'BaaS, wallets and payment accounts',
+    description:
+      'Assess infrastructure and partner options for payment accounts, digital wallets, IBANs and money movement.',
+    image: card2,
+    alt: 'Banking-as-a-Service, billeteras digitales y cuentas de pago',
+  },
+  {
+    id: 'card-digital-assets',
+    title: 'Digital assets and stablecoin infrastructure',
+    description:
+      'Identify suitable partners for stablecoin payments, card settlement and fiat on and off ramps.',
+    image: card3,
+    alt: 'Infraestructura de activos digitales, pagos con stablecoins y liquidación con tarjetas',
+  },
+  {
+    id: 'card-embedded-finance',
+    title: 'Embedded finance and international payments',
+    description:
+      'Plan how payments, accounts, cards and international money movement can fit into your product and target markets.',
+    image: card4,
+    alt: 'Finanzas embebidas, cuentas integradas y flujos de pagos internacionales',
+  },
+];
 ---
 
 <Layout title="Not Your Usual Fintech">
   <Header />
-<Hero />
+  <Hero />
+
   <main class="site-container page-stack">
-    
-    <Main /></main>
+    <Main />
 
     <section class="cards-grid" aria-label="Services">
-      <Card />
-      <Card2 />
-      <Card3 />
-      <Card4 />
+      {cards.map((card) => <ServiceCard {...card} />)}
     </section>
 
     <CardForm />
-    
+
     <section class="postcards-grid" aria-label="Guides">
       <Postcard1 />
-      
     </section>
+
     <section>
       <Postcard2 />
     </section>
@@ -43,8 +77,29 @@ import Footer from '../components/Home/Footer.astro';
       <Form />
     </section>
 
-    <Prefoot />
-  
-
+    
+  </main>
+<Prefoot />
   <Footer />
 </Layout>
+
+<style>
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+    align-items: stretch;
+  }
+
+  @media (max-width: 1024px) {
+    .cards-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

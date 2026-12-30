@@ -31,12 +31,14 @@
     text-transform: uppercase;
   }
 
-  .hero-title {
-    margin: 0 0 1.25rem;
-    font-size: clamp(2rem, 4vw, 2.5rem);
-    line-height: 1.15;
-    color: var(--black, #ffffff);
-  }
+ .hero-title {
+  margin: 30px auto 1.25rem;
+  max-width: 24ch; /* opcional, evita que se estire demasiado en pantallas anchas */
+  
+  font-size: clamp(3rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  color: var(--black, #ffffff);
+}
 
   .btnhero {
     display: flex;
